@@ -77,7 +77,7 @@ INSERT INTO snippets (title, body, updated_at) VALUES
 
 If you still have a Full Armored Vault Backup made with a passphrase you remember, you can restore it. Otherwise, "Forgot passphrase?" on the lock screen resets that vault so you can start fresh — the files in it are permanently erased.', datetime('now')),
  ('Restore purchases', 'To bring back Armored Vault Plus on a new or reset device: open Settings (gear icon) → Armored Vault Plus → Restore Purchases, signed in with the same Apple Account you bought it with. If you''re part of a Family Sharing group, Plus is shared automatically.', datetime('now')),
- ('Need device details', 'Thanks for reaching out! So I can look into this, could you tell me:
+ ('Ask for device details (emails only)', 'Thanks for reaching out! So I can look into this, could you tell me:
 • which device (Mac, iPad or iPhone) and its system version,
 • the Armored Vault version (Settings → About),
 • and what you expected to happen versus what happened?

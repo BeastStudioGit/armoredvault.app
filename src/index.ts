@@ -112,7 +112,7 @@ app.get('/api/admin/threads', async (c) => {
     }
   }
   const { results } = await c.env.DB.prepare(
-    `SELECT t.*, (SELECT body_enc FROM messages WHERE thread_id = t.id ORDER BY id DESC LIMIT 1) AS last_body, ${NEEDS_REPLY_SQL} AS needs_reply
+    `SELECT t.*, (SELECT body_enc FROM messages WHERE thread_id = t.id AND source != 'auto' ORDER BY id DESC LIMIT 1) AS last_body, ${NEEDS_REPLY_SQL} AS needs_reply
      FROM threads t WHERE ${where.join(' AND ')} ORDER BY needs_reply DESC, t.unread > 0 DESC, t.last_message_at DESC LIMIT 300`,
   ).bind(...args).all<ListRow>();
   const counts = await c.env.DB.prepare(
