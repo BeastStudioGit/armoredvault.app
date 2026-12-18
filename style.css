@@ -963,6 +963,39 @@ img { display: block; max-width: 100%; height: auto; }
     font-weight: 600;
 }
 
+/* Support form (support.html#contact) */
+.support-form-card { text-align: left; }
+.support-form-card:hover { background: var(--bg-2); border-color: var(--border); }
+.support-form-card h3 { text-align: center; }
+.never-send {
+    margin: 6px 0 22px; padding: 14px 16px; border-radius: var(--radius);
+    background: rgba(255,159,10,0.10); border: 1px solid rgba(255,159,10,0.35);
+    color: var(--text-dim); font-size: 15px; line-height: 1.5;
+}
+.never-send strong { color: var(--orange); display: block; margin-bottom: 2px; }
+#supportForm label { display: block; font-size: 14px; color: var(--text-dim); margin-bottom: 14px; font-weight: 600; }
+#supportForm input, #supportForm select, #supportForm textarea {
+    display: block; width: 100%; margin-top: 6px; padding: 11px 13px; font: 400 16px var(--font);
+    color: var(--text); background: var(--bg); border: 1px solid var(--border-2); border-radius: var(--radius-sm);
+}
+#supportForm textarea { resize: vertical; min-height: 150px; line-height: 1.5; }
+#supportForm input:focus, #supportForm select:focus, #supportForm textarea:focus { outline: none; border-color: var(--accent); }
+.sf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 600px) { .sf-row { grid-template-columns: 1fr; gap: 0; } }
+.sf-hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
+.sf-device { font-size: 14px !important; color: var(--text-muted) !important; margin: -4px 0 14px !important; }
+#sfTurnstile { margin: 4px 0 14px; min-height: 0; }
+.sf-error { color: #ff6b62 !important; font-size: 15px !important; margin: 0 0 12px !important; }
+.sf-submit {
+    display: block; width: 100%; padding: 14px; border: 0; border-radius: var(--radius-sm); cursor: pointer;
+    background: var(--accent); color: #fff; font: 600 17px var(--font);
+}
+.sf-submit:hover { background: var(--accent-hi); }
+.sf-submit:disabled { opacity: 0.55; cursor: default; }
+.support-form-card .contact-meta { text-align: center; }
+.support-form-card .contact-meta a { font-size: 14px; }
+.sf-done { text-align: center; }
+
 /* ═══════════════════ LEGAL / PRIVACY ═══════════════════ */
 .legal {
     padding: clamp(40px, 6vw, 72px) var(--pad) clamp(60px, 8vw, 100px);

@@ -1,8 +1,32 @@
-// Cloudflare Workers static-assets site (replaced GitHub Pages 2026-09-22).
+// armoredvault.app: the static marketing site (assets) + the support system (Worker, only /api/* and /admin).
+// Static pages are served straight from assets; the Worker never touches them.
 {
   "name": "armoredvault-app",
+  "main": "src/index.ts",
   "compatibility_date": "2026-09-01",
   "workers_dev": false,
   "preview_urls": false,
-  "assets": { "directory": "./" }
+  "assets": {
+    "directory": "./",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/admin", "/admin/*"]
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "armoredvault-support", "database_id": "e510b2d7-3e56-41be-a3ea-3311c89a1ad4", "migrations_dir": "migrations" }
+  ],
+  "r2_buckets": [
+    { "binding": "FILES", "bucket_name": "armoredvault-support-files" }
+  ],
+  "vars": {
+    "ENVIRONMENT": "production",
+    "SITE_ORIGIN": "https://armoredvault.app",
+    "SUPPORT_ADDRESS": "support@armoredvault.app",
+    "TURNSTILE_SITE_KEY": "0x4AAAAAAG1VYA4mZUhuEtuk",
+    "ACCESS_TEAM_DOMAIN": "ancient-dawn-c2c6.cloudflareaccess.com",
+    "ACCESS_AUD": "78c14b0c104123193628568ebb80aa9d8e2a100805ee4e81eab7db80543605a3"
+  },
+  "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["support@armoredvault.app"] }],
+  "triggers": { "crons": ["0 9 * * *"] },
+  "rules": [{ "type": "Text", "globs": ["**/*.html"], "fallthrough": true }],
+  "observability": { "enabled": true }
 }

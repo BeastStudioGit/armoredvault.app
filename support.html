@@ -7,7 +7,7 @@
     <meta name="description" content="Support for Armored Vault — the encrypted vault for iPad and Mac. Email support, FAQ, and answers to common questions about passphrases, backups, and encryption.">
     <link rel="icon" type="image/png" href="assets/app-icon.png">
     <link rel="apple-touch-icon" href="assets/app-icon.png">
-    <link rel="stylesheet" href="style.css?v=20260701a">
+    <link rel="stylesheet" href="style.css?v=20261217a">
 </head>
 <body>
 
@@ -41,19 +41,54 @@
 </section>
 
 <!-- ═══════════════════ CONTACT ═══════════════════ -->
-<section class="support-contact">
+<section class="support-contact" id="contact">
     <div class="support-contact-inner">
-        <div class="contact-card">
-            <div class="contact-icon">&#9993;&#65039;</div>
-            <h3>Email Support</h3>
-            <p>
-                <a href="mailto:support@beaststudio.dev?subject=Armored%20Vault%20Support">support@beaststudio.dev</a>
-            </p>
-            <p class="contact-meta">Subject line: <strong>Armored Vault Support</strong></p>
+        <div class="contact-card support-form-card">
+            <h3>Send a message</h3>
+            <div class="never-send" role="note">
+                <strong>Never send your passphrase or anything from inside your vault.</strong>
+                I will never ask for it — and I can't recover a forgotten passphrase. Nobody can; that's what keeps your vault private.
+            </div>
+            <form id="supportForm" novalidate>
+                <div class="sf-row">
+                    <label>Your name<input name="name" autocomplete="name" maxlength="100" required></label>
+                    <label>Email (so I can reply)<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+                </div>
+                <div class="sf-row">
+                    <label>What's it about?
+                        <select name="topic">
+                            <option value="question">Question</option>
+                            <option value="bug">Something isn't working</option>
+                            <option value="purchase">Purchase, subscription or restore</option>
+                            <option value="feature">Feature request</option>
+                            <option value="other">Something else</option>
+                        </select>
+                    </label>
+                    <label>Device
+                        <select name="platform">
+                            <option value="">Choose…</option>
+                            <option>iPhone</option>
+                            <option>iPad</option>
+                            <option>Mac</option>
+                        </select>
+                    </label>
+                </div>
+                <p class="sf-device" id="sfDevice" hidden></p>
+                <label>Message<textarea name="message" rows="7" maxlength="5000" required placeholder="What happened, and what did you expect? Steps to reproduce help a lot."></textarea></label>
+                <label class="sf-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+                <div id="sfTurnstile"></div>
+                <p class="sf-error" id="sfError" role="alert" hidden></p>
+                <button type="submit" class="sf-submit" id="sfSubmit">Send message</button>
+                <p class="contact-meta">Or email <a href="mailto:support@armoredvault.app">support@armoredvault.app</a>. I read every message myself and usually answer within 48 hours.</p>
+            </form>
+            <div class="sf-done" id="sfDone" hidden>
+                <div class="contact-icon">&#9989;</div>
+                <h3>Message sent</h3>
+                <p>Thanks — it's conversation <strong id="sfRef"></strong>. A confirmation is on its way to your inbox (check spam if you don't see it). Just reply to that email to add anything.</p>
+            </div>
         </div>
     </div>
 </section>
-
 <!-- ═══════════════════ FAQ ═══════════════════ -->
 <section class="faq" id="faq">
     <div class="section-head">
@@ -98,7 +133,7 @@
 
         <details>
             <summary>How do I report a bug or request a feature?</summary>
-            <p>Email <a href="mailto:support@beaststudio.dev?subject=Armored%20Vault%20Support">support@beaststudio.dev</a> with "Armored Vault Support" in the subject line. Please include your device (Mac model + macOS version, or iPad model + iPadOS version), the Armored Vault version (Settings &rarr; About), and a description of what you saw versus what you expected.</p>
+            <p>Use the <a href="#contact">form above</a> — or, in the app, <strong>Settings &rarr; Contact Support</strong>, which fills in your device and app version for you. You can also email <a href="mailto:support@armoredvault.app">support@armoredvault.app</a>. Include what you saw versus what you expected; never include your passphrase.</p>
         </details>
     </div>
 
@@ -130,5 +165,7 @@
 </footer>
 
 <script src="assets/nav.js"></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+<script src="assets/support.js?v=20261217a"></script>
 </body>
 </html>
