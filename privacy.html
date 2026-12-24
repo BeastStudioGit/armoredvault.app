@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Armored Vault — Privacy Policy</title>
-    <meta name="description" content="Armored Vault privacy policy. Zero data collection, zero network access, zero analytics — everything stays on your device.">
+    <meta name="description" content="Armored Vault privacy policy. No data collection, no tracking, no account. Your vault stays encrypted on your iPhone, iPad and Mac.">
     <link rel="icon" type="image/png" href="assets/app-icon.png">
     <link rel="apple-touch-icon" href="assets/app-icon.png">
     <link rel="stylesheet" href="style.css?v=20260701a">
@@ -36,51 +36,66 @@
     <div class="support-hero-inner">
         <span class="eyebrow">PRIVACY POLICY</span>
         <h1>Your data stays yours.</h1>
-        <p class="hero-sub">Zero collection. Zero network access. Zero analytics. Everything lives on your iPad or Mac and nowhere else.</p>
+        <p class="hero-sub">No collection. No tracking. No account. Your vault lives encrypted on your iPhone, iPad and Mac, and only you can open it.</p>
     </div>
 </section>
 
 <!-- ═══════════════════ PRIVACY BODY ═══════════════════ -->
 <section class="legal">
     <div class="legal-inner">
-        <p class="effective">Effective date: December 17, 2026</p>
+        <p class="effective">Effective date: December 24, 2026</p>
 
         <h2>Overview</h2>
-        <p>Armored Vault is designed with privacy as its core principle. By default the app operates entirely offline and does not collect or share any user data. The sole exception is <strong>optional iCloud sync</strong>, which you enable yourself — and even then, only ciphertext moves through your own private iCloud, where Apple cannot read it. Beast Studio never collects or receives your data in any case.</p>
+        <p>Armored Vault is designed with privacy as its core principle. This policy covers the app on iPhone, iPad and Mac. The app does not collect your data, and Beast Studio never receives anything from your vault. The app connects only to Apple, mainly for two things: the <strong>App Store</strong>, to show prices and confirm purchases, and your own <strong>private iCloud</strong>, if you turn on optional sync. With sync, only encrypted data moves, and Apple cannot read it.</p>
 
         <h2>Data Collection</h2>
         <p>Armored Vault collects <strong>no data</strong>. Specifically:</p>
         <ul>
             <li>No personal information is collected</li>
             <li>No usage analytics or telemetry are gathered</li>
-            <li>No crash reports are sent automatically</li>
+            <li>The app sends no crash reports. If you have chosen in your device settings to share analytics with app developers, Apple may pass us crash reports that do not identify you</li>
             <li>No advertising identifiers are used</li>
             <li>No cookies or tracking technologies are employed</li>
             <li>No account creation is required</li>
         </ul>
 
         <h2>Network Activity</h2>
-        <p>With iCloud sync off, Armored Vault makes <strong>zero network connections</strong> and communicates with no server, API, or external service — all encryption, decryption, and file storage happens entirely on your device. The one network feature is <strong>optional iCloud sync</strong>, off until you enable it. When it is on, your device exchanges <strong>only ciphertext</strong> — encrypted file blobs and an encrypted index — with your own private iCloud. Apple cannot read your files, names, or keys, and there is still no server run by Beast Studio in between.</p>
+        <p>Armored Vault connects to Apple's services and nothing else. It never contacts a server run by Beast Studio, an advertiser or an analytics company.</p>
+        <ul>
+            <li><strong>App Store.</strong> The app asks Apple for current prices and checks whether you own Armored Vault Plus. This happens whether or not sync is on, and it never includes anything about your vault.</li>
+            <li><strong>Notifications service.</strong> The app registers with Apple so that iCloud can quietly tell it when a synced vault has changed. It does not send you marketing notifications.</li>
+            <li><strong>iCloud.</strong> If you bought Armored Vault before it became free to download, a single yes-or-no marker saying so is kept in your own iCloud, so your other devices recognize your purchase. If you turn on sync, your encrypted vault also moves through your private iCloud, as described below.</li>
+        </ul>
+        <p>All encryption and decryption happens on your device. Links you tap, such as Support or this policy, open in your browser.</p>
+
+        <h2>Purchases and Subscriptions</h2>
+        <p>Armored Vault Plus is sold through Apple's In-App Purchase as a monthly or yearly subscription, or a one-time lifetime purchase. Apple handles the payment. We never see your name, card number, billing address or Apple Account. The app receives only a confirmation from Apple that the purchase is valid, and it stays on your device. Apple gives us sales reports, which do not identify you. If you use Family Sharing, Apple manages who is in your family and we are not told. Sharing a purchase never shares a vault: each person's vault stays their own.</p>
 
         <h2>iCloud Sync</h2>
-        <p>Armored Vault offers an <strong>optional</strong> iCloud sync feature that keeps one vault current across your own Mac and iPad. It is <strong>off by default</strong> and runs only after you explicitly turn it on. Sync uses <strong>your own private iCloud</strong> account (Apple's iCloud / CloudKit) — there is no account system and no server operated by Beast Studio. Only <strong>ciphertext</strong> ever leaves your device: encrypted file blobs and an encrypted index. Your file names, contents, and encryption keys are never exposed; even the key material that passes through iCloud is itself encrypted and useless without your passphrase. Your decoy vault is deliberately excluded from sync and never touches iCloud. Data synced this way is also subject to Apple's iCloud terms and privacy policy.</p>
+        <p>Armored Vault offers an <strong>optional</strong> iCloud sync feature that keeps one vault current across your own iPhone, iPad and Mac. It is <strong>off by default</strong> and runs only after you explicitly turn it on. Sync uses <strong>your own private iCloud</strong> account (Apple's iCloud / CloudKit) — there is no account system and no server operated by Beast Studio. Only <strong>ciphertext</strong> ever leaves your device: encrypted file blobs and an encrypted index. Your file names, contents, and encryption keys are never exposed; even the key material that passes through iCloud is itself encrypted and useless without your passphrase. Your decoy vault is deliberately excluded from sync and never touches iCloud. Data synced this way is also subject to Apple's iCloud terms and privacy policy.</p>
 
         <h2>On-Device Data</h2>
         <p>All files you import or create within the app are encrypted using AES-256-GCM and stored locally on your device. Your passphrase is used to derive an encryption key on your device; the passphrase itself is never stored, transmitted, or recorded in any form. No data leaves your device unless you explicitly choose to export it — or turn on optional iCloud sync, which moves only ciphertext to your own private iCloud.</p>
 
-        <h2>Camera Access</h2>
-        <p>The app requests camera access for two optional features: capturing photos and videos directly into the vault, and the break-in detection feature. All captured images remain on your device, encrypted within the app's secure storage. No images are ever uploaded or transmitted.</p>
+        <h2>Camera, Microphone and Photos</h2>
+        <p>Each of these is optional, and your device asks for your permission first.</p>
+        <ul>
+            <li><strong>Camera.</strong> On iPhone and iPad, to take photos and videos directly into the vault. On all devices, for break-in detection, if you turn it on: the app silently takes a photo after a failed attempt to get in. Break-in photos stay encrypted on that device and are never synced.</li>
+            <li><strong>Microphone.</strong> To record voice memos and, on iPhone and iPad, the sound for your videos.</li>
+            <li><strong>Photo library.</strong> To let you choose photos and videos to import. Only the items you import are copied. Importing makes an encrypted copy and leaves the original in your photo library.</li>
+        </ul>
+        <p>Everything you capture or import is encrypted in your vault and is never sent to us. If you turn on sync, it moves only as encrypted data through your private iCloud, like the rest of your library.</p>
 
         <h2>Biometric &amp; Device Authentication</h2>
-        <p>If you enable biometric unlock (Face ID or Touch ID), authentication is handled entirely by Apple's LocalAuthentication framework on your device. The app also uses Apple's device-owner authentication (Face ID, Touch ID, device passcode, or Mac account password) to gate Vault Reset, the sanctioned clean-slate reset path for forgotten passphrases. No biometric data is accessed or stored by Armored Vault in either case — all evaluation happens within iOS or macOS.</p>
+        <p>If you enable biometric unlock (Face ID or Touch ID), authentication is handled entirely by Apple's LocalAuthentication framework on your device. The app also uses Apple's device-owner authentication (Face ID, Touch ID, device passcode, or Mac account password) to gate Vault Reset, the sanctioned clean-slate reset path for forgotten passphrases. No biometric data is accessed or stored by Armored Vault in either case — all evaluation happens within iOS, iPadOS or macOS.</p>
 
         <h2>Third-Party Services</h2>
-        <p>Armored Vault uses no third-party SDKs, analytics services, or ad networks. The only external service it can use is your own private iCloud, and only if you enable optional sync — there is no other cloud service and no server operated by Beast Studio.</p>
+        <p>Armored Vault uses no third-party SDKs, analytics services or ad networks. The only outside services it uses are Apple's: the App Store, Apple's notification service, and your own private iCloud. Apple's handling of that information is covered by <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple's privacy policy</a>.</p>
 
         <h2>What This Policy Covers — and What It Doesn't</h2>
         <p>This policy describes Armored Vault's own behavior: what the app does and does not do with your data. It does not describe, and cannot speak to, the behavior of:</p>
         <ul>
-            <li>Your operating system (macOS or iPadOS), including features that Apple may add in future updates that observe screen content, the clipboard, accessibility APIs, or rendered text.</li>
+            <li>Your operating system (iOS, iPadOS or macOS), including features that Apple may add in future updates that observe screen content, the clipboard, accessibility APIs, or rendered text.</li>
             <li>Third-party software you have installed on your device and granted system permissions to, including but not limited to screen recorders, clipboard managers, accessibility tools, AI assistants, and any other software with elevated privileges.</li>
             <li>Hardware capture devices physically connected to your device.</li>
             <li>Actions you choose to take that hand content to other apps or services — clicking a link, sharing to Mail or Messages, copying text and pasting it elsewhere, or printing a document. Those are governed by the apps you hand the content to, not by Armored Vault.</li>
@@ -111,7 +126,7 @@
         <div class="footer-brand">
             <img class="nav-icon" src="assets/app-icon.png" alt="">
             <strong>Armored Vault</strong>
-            <p>Encrypted Vault for iPad and Mac</p>
+            <p>Encrypted Vault for iPhone, iPad and Mac</p>
         </div>
         <nav class="footer-links">
             <a href="learning-center.html">Learning Center</a>
